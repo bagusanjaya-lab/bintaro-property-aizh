@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin · Bintaro Property by Aizh</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: var(--cream-deep); }
+  .admin-top { background: var(--ink); color: #fff; padding: 14px 0; position: sticky; top: 0; z-index: 20; }
+  .admin-top .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .admin-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 1.15rem; }
+  .admin-brand .mark { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; }
+  .admin-brand .mark svg { width: 20px; height: 20px; color: #fff; }
+  .admin-top button { background: rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.25); padding: 8px 16px; border-radius: 8px; cursor:pointer; font-family: var(--font-body); font-weight:600; font-size:0.85rem; }
+  .admin-top button:hover { background: rgba(255,255,255,0.25); }
+
+  .login-box { max-width: 380px; margin: 64px auto; background:#fff; border:1px solid var(--line); border-radius: 14px; padding: 32px; box-shadow: var(--shadow-soft); }
+  .login-box h1 { font-size: 1.5rem; margin-bottom: 6px; }
+  .login-box p { font-size: 0.88rem; color: var(--taupe); margin-bottom: 22px; }
+  .login-box label { display:block; font-size:0.85rem; font-weight:600; margin-bottom:6px; color: var(--text-dark); }
+  .login-box input { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:9px; margin-bottom:16px; font-family:var(--font-body); font-size:0.95rem; background: var(--cream-deep); }
+  .login-box .btn { width:100%; justify-content:center; }
+  .login-error { color: var(--terracotta); font-size:0.85rem; margin-bottom:14px; min-height: 1.1em; }
+
+  .tabs { display:flex; gap:8px; margin: 28px 0 22px; }
+  .tab { padding: 10px 20px; border-radius: 100px; border:1px solid var(--line); background:#fff; cursor:pointer; font-weight:600; font-size:0.9rem; color: var(--ink-soft); }
+  .tab.active { background: var(--ink); color:#fff; border-color: var(--ink); }
+  .tab .badge-count { background: var(--terracotta); color:#fff; border-radius:100px; padding:1px 7px; font-size:0.72rem; margin-left:6px; }
+
+  .panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
+  .panel-head h2 { font-size:1.4rem; }
+
+  table.admin-table { width:100%; border-collapse: collapse; background:#fff; border-radius:12px; overflow:hidden; box-shadow: var(--shadow-card); }
+  .admin-table th, .admin-table td { text-align:left; padding: 12px 14px; font-size:0.88rem; border-bottom:1px solid var(--line); vertical-align: middle; }
+  .admin-table th { background: var(--cream-deep); font-weight:700; color: var(--text-dark); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; }
+  .admin-table tr:last-child td { border-bottom:none; }
+  .pill-status { font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:100px; text-transform:uppercase; }
+  .pill-dijual { background:#E8F7F6; color: var(--ink); }
+  .pill-disewa { background:#FFE9E9; color: var(--terracotta); }
+  .row-actions { display:flex; gap:6px; flex-wrap:wrap; }
+  .mini-btn { padding:6px 11px; border-radius:7px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:0.78rem; font-weight:600; color: var(--ink-soft); }
+  .mini-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .mini-btn.danger:hover { border-color: var(--terracotta); color: var(--terracotta); }
+  .mini-btn.wa { background:#0D7373; color:#fff; border-color:#0D7373; }
+
+  select.lead-status { padding:6px 8px; border-radius:7px; border:1px solid var(--line); font-size:0.82rem; font-family: var(--font-body); }
+
+  /* modal form */
+  .modal-bg { position:fixed; inset:0; background:rgba(18,47,47,0.5); display:none; align-items:flex-start; justify-content:center; z-index:50; overflow:auto; padding:40px 16px; }
+  .modal-bg.open { display:flex; }
+  .modal { background:#fff; border-radius:14px; width:100%; max-width:640px; padding:28px; box-shadow: var(--shadow-soft); }
+  .modal h2 { font-size:1.3rem; margin-bottom:18px; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .form-grid .full { grid-column:1/-1; }
+  .form-grid label { display:block; font-size:0.8rem; font-weight:600; margin-bottom:5px; color: var(--text-dark); }
+  .form-grid input, .form-grid select, .form-grid textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-family:var(--font-body); font-size:0.9rem; background: var(--cream-deep); }
+  .form-grid textarea { min-height:70px; resize:vertical; }
+  .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
+  .photo-preview { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .photo-preview img { width:64px; height:64px; object-fit:cover; border-radius:8px; border:1px solid var(--line); }
+  .hint { font-size:0.75rem; color: var(--taupe); margin-top:4px; }
+  .empty-admin { text-align:center; padding:48px; color: var(--taupe); background:#fff; border-radius:12px; }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background: var(--ink); color:#fff; padding:12px 22px; border-radius:10px; font-size:0.9rem; box-shadow: var(--shadow-soft); display:none; z-index:60; }
+  .toast.show { display:block; }
+  @media (max-width:640px){ .form-grid{grid-template-columns:1fr;} .admin-table thead{display:none;} }
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="loginView">
+  <div class="login-box">
+    <h1>Panel Admin</h1>
+    <p>Masuk untuk mengelola listing &amp; lead Bintaro Property by Aizh.</p>
+    <div class="login-error" id="loginError"></div>
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="email@anda.com" autocomplete="username">
+    <label for="password">Kata Sandi</label>
+    <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+    <button class="btn btn-primary" id="loginBtn">Masuk</button>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="appView" style="display:none;">
+  <div class="admin-top">
+    <div class="wrap">
+      <div class="admin-brand">
+        <span class="mark"><svg viewBox="0 0 40 40" fill="none"><path d="M20 6.5 6 34M20 6.5 34 34M13.2 22.5h13.6" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Admin · Bintaro Property
+      </div>
+      <button id="logoutBtn">Keluar</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tabs">
+      <div class="tab active" data-tab="listings">Listing</div>
+      <div class="tab" data-tab="leads">Lead <span class="badge-count" id="leadCount" style="display:none">0</span></div>
+    </div>
+
+    <!-- LISTINGS -->
+    <div id="tabListings">
+      <div class="panel-head">
+        <h2>Kelola Listing</h2>
+        <button class="btn btn-primary" id="addListingBtn">+ Tambah Listing</button>
+      </div>
+      <div id="listingsWrap"></div>
+    </div>
+
+    <!-- LEADS -->
+    <div id="tabLeads" style="display:none;">
+      <div class="panel-head"><h2>Lead Masuk</h2></div>
+      <div id="leadsWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL FORM LISTING ===== -->
+<div class="modal-bg" id="listingModal">
+  <div class="modal">
+    <h2 id="modalTitle">Tambah Listing</h2>
+    <input type="hidden" id="f_id">
+    <div class="form-grid">
+      <div class="full"><label>Judul</label><input id="f_title" placeholder="Rumah Baru Mahagoni Park"></div>
+      <div><label>Status</label><select id="f_status"><option value="dijual">Dijual</option><option value="disewa">Disewa</option></select></div>
+      <div><label>Sektor</label><select id="f_sektor"><option>Bintaro</option><option>Graha Raya</option><option>BSD &amp; Sekitar</option></select></div>
+      <div><label>Area / Cluster</label><input id="f_area" placeholder="Bintaro"></div>
+      <div><label>Tag (opsional)</label><input id="f_tag" placeholder="New / kosongkan"></div>
+      <div><label>Harga (angka)</label><input id="f_price" inputmode="numeric" placeholder="2650000000"></div>
+      <div><label>Label Harga</label><input id="f_pricelabel" placeholder="Rp 2,65 M"></div>
+      <div><label>Luas Tanah / LT (m²)</label><input id="f_lt" inputmode="numeric" placeholder="96"></div>
+      <div><label>Luas Bangunan / LB (m²)</label><input id="f_lb" inputmode="numeric" placeholder="120"></div>
+      <div><label>Kamar Tidur / KT</label><input id="f_kt" inputmode="numeric" placeholder="3"></div>
+      <div><label>Kamar Mandi / KM</label><input id="f_km" inputmode="numeric" placeholder="2"></div>
+      <div><label>Carport</label><input id="f_carport" inputmode="numeric" placeholder="1"></div>
+      <div class="full"><label>Deskripsi</label><textarea id="f_desc" placeholder="Deskripsi properti..."></textarea></div>
+      <div class="full"><label>Fasilitas (satu per baris)</label><textarea id="f_fac" placeholder="Cluster satpam 24 jam&#10;Dekat tol BSD"></textarea></div>
+      <div class="full">
+        <label>Foto Properti</label>
+        <input type="file" id="f_photos" accept="image/*" multiple>
+        <div class="hint">Foto pertama menjadi foto utama (cover). Bisa pilih beberapa sekaligus.</div>
+        <div class="photo-preview" id="photoPreview"></div>
+      </div>
+      <div><label>Tampilkan di website?</label><select id="f_published"><option value="true">Ya, tampilkan</option><option value="false">Sembunyikan</option></select></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelModal">Batal</button>
+      <button class="btn btn-primary" id="saveListing">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
