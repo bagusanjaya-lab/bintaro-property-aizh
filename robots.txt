@@ -1,4 +1,11 @@
+# robots.txt — bintaropropertyaizh.id
+# Diperbarui: 2026-07-08
+
 User-agent: *
 Allow: /
+Disallow: /admin/
+
+# Hemat crawl budget: jangan indeks kombinasi banyak parameter filter
+Disallow: /listing.html?*&*
 
 Sitemap: https://bintaropropertyaizh.id/sitemap.xml
